@@ -231,7 +231,9 @@ function scientist:on_collide(e1, e2, dx, dy)
 		if e2.properties.x then
 			self.x = tonumber(e2.properties.x)
 		end
-		self.y = self.y + tonumber(e2.properties.y)
+		if e2.properties.y then
+			self.y = self.y + tonumber(e2.properties.y)
+		end
 	elseif e2.type == "laser" then
 		lutro.audio.play(sfx_laserhit)
 		screen_shake = 0.25
